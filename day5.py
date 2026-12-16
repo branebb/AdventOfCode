@@ -32,15 +32,20 @@ print(commands)
 # [9] [*9] [/2] [1->9] [oct] [bksp]
 # ['9', '*9', '/2', '1->9', 'oct', 'bksp']
 
-nums = []
-for third in commands:
-    for second in commands:
-        for first in commands:
-            one = translate(first, '0')
-            nums.append(int(one))
-            two = translate(second, one)
-            nums.append(int(two))
-            three = translate(third, two)
-            nums.append(int(three))
+# '0' -> [9] [*9] [/2] [1->9] [oct] [bksp] -> '9' '0' '0' '0' '0' '0' 
 
-print(sum(list(set(nums))))
+sols = ['0']
+
+def mapping(sols):
+    newsols = []
+    for s in sols:
+        for c in commands:
+            newsols.append(translate(c, s))
+
+    return newsols
+
+onenew = list(set(mapping(sols)))
+twonew = list(set(mapping(onenew)))
+threenew = list(set(mapping(twonew)))
+
+print(sum(list(map(int, threenew))))

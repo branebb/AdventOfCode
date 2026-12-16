@@ -32,20 +32,48 @@ print(commands)
 # [9] [*9] [/2] [1->9] [oct] [bksp]
 # ['9', '*9', '/2', '1->9', 'oct', 'bksp']
 
-# '0' -> [9] [*9] [/2] [1->9] [oct] [bksp] -> '9' '0' '0' '0' '0' '0' 
+# '0' -> [9] [*9] [/2] [1->9] [oct] [bksp] -> '9' '0' '0' '0' '0' '0' -> '9' '0' 
+# '9' -> [9] [*9] [/2] [1->9] [oct] [bksp] -> '99' '81' '4' '9' '11' '0' ->
 
-sols = ['0']
+# part 1
+# sols = ['0']
+
+# def mapping(sols):
+#     newsols = []
+#     for s in sols:
+#         for c in commands:
+#             newsols.append(translate(c, s))
+
+#     return newsols
+
+# onenew = list(set(mapping(sols)))
+# twonew = list(set(mapping(onenew)))
+# threenew = list(set(mapping(twonew)))
+
+# print(sum(list(map(int, threenew))))
+
+# part 2
+sols = []
 
 def mapping(sols):
     newsols = []
     for s in sols:
         for c in commands:
             newsols.append(translate(c, s))
+    return list(set(newsols))
 
-    return newsols
+tempsols = ['0']
+while(True):
+    newsols = mapping(tempsols)
+    tempsols = []
+    for el in newsols:
+        if el not in sols and len(el) <= 4:
+            sols.append(el)
+            tempsols.append(el)
+    if len(tempsols) == 0:
+        break
 
-onenew = list(set(mapping(sols)))
-twonew = list(set(mapping(onenew)))
-threenew = list(set(mapping(twonew)))
+print(sum(list(map(int, sols))))
 
-print(sum(list(map(int, threenew))))
+    
+    
